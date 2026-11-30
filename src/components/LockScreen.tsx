@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { motion } from 'framer-motion'
-import { Lock } from 'lucide-react'
+import { Lock, Power, Wifi, WifiOff } from 'lucide-react'
 import { useOS } from '../system/store'
 import { useNow } from '../system/hooks'
 import { rememberSession } from '../system/session'
@@ -12,6 +12,7 @@ import { wallpaperImage } from './Wallpaper'
 export function LockScreen() {
   const settings = useOS((s) => s.settings)
   const unlock = useOS((s) => s.unlock)
+  const updateSettings = useOS((s) => s.updateSettings)
   const [busy, setBusy] = useState(false)
 
   const now = useNow(1000 * 15)
@@ -49,22 +50,43 @@ export function LockScreen() {
       <div className="lock-time">{formatTimeShort(now)}</div>
       <div className="lock-date">{formatDateLong(now)}</div>
 
-      <div className="lock-user">
-        <Avatar name={settings.displayName} color={settings.userColor} size={74} className="lock-avatar" />
-        <div className="lock-name">{settings.displayName}</div>
-        <div className="lock-hint">
-          {settings.displayName === 'Guest' ? 'Guest account' : 'Local account'} · Workspace {useOS.getState().workspace}
-        </div>
+      <div className="lock-actions">
         <button
-          className="lock-unlock"
+          type="button"
+          className="lock-user"
           onClick={(event) => {
             event.stopPropagation()
             doUnlock()
           }}
           disabled={busy}
-          aria-label="Unlock Disrupt OS"
+          aria-busy={busy || undefined}
+          aria-label={`Unlock as ${settings.displayName}`}
         >
-          {busy ? 'Unlocking…' : 'Click to unlock'}
+          <Avatar name={settings.displayName} color={settings.userColor} size={30} className="lock-avatar" />
+          <span className="lock-name">{settings.displayName}</span>
+        </button>
+        <button
+          type="button"
+          className="lock-icon"
+          onClick={(event) => {
+            event.stopPropagation()
+            updateSettings({ wifi: !settings.wifi })
+          }}
+          aria-label="Wi-Fi"
+          aria-pressed={settings.wifi}
+        >
+          {settings.wifi ? <Wifi size={18} aria-hidden="true" /> : <WifiOff size={18} aria-hidden="true" />}
+        </button>
+        <button
+          type="button"
+          className="lock-icon"
+          onClick={(event) => {
+            event.stopPropagation()
+            window.location.reload()
+          }}
+          aria-label="Restart desktop"
+        >
+          <Power size={18} aria-hidden="true" />
         </button>
       </div>
 
