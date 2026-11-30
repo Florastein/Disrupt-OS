@@ -3,6 +3,7 @@ import { persist, createJSONStorage } from 'zustand/middleware'
 import { APPS } from './apps'
 import { HOME, getNode, removePath, renamePath } from './fs'
 import { DEFAULT_SETTINGS, seedFilesystems, seedSystem } from './seed'
+import { isPasswordCredential } from './password'
 import type {
   AppId,
   ContainerState,
@@ -10,6 +11,7 @@ import type {
   FsNode,
   Notice,
   OverlayKey,
+  PasswordCredential,
   Rect,
   ServiceState,
   Settings,
@@ -93,7 +95,8 @@ interface OSStore {
   addLog: (line: string) => void
 
   accountSetupComplete: boolean
-  finishAccountSetup: (displayName: string) => void
+  accountCredential: PasswordCredential | null
+  finishAccountSetup: (displayName: string, credential: PasswordCredential | null) => void
   toured: boolean
   setToured: () => void
 }
@@ -531,11 +534,13 @@ export const useOS = create<OSStore>()(
       },
 
       accountSetupComplete: false,
-      finishAccountSetup: (displayName) => {
+      accountCredential: null,
+      finishAccountSetup: (displayName, credential) => {
         const name = displayName.trim().slice(0, 28) || 'Guest'
         set({
           settings: { ...get().settings, displayName: name },
           accountSetupComplete: true,
+          accountCredential: credential,
           locked: true,
         })
       },
@@ -544,7 +549,7 @@ export const useOS = create<OSStore>()(
     }),
     {
       name: 'lumen-os-v1',
-      version: 3,
+      version: 4,
       storage: createJSONStorage(() => localStorage),
       migrate: (persisted) => {
         const legacyData = persisted && typeof persisted === 'object' ? persisted as Record<string, unknown> : {}
@@ -577,7 +582,17 @@ export const useOS = create<OSStore>()(
           && Array.isArray(candidateSystem.containers) && Array.isArray(candidateSystem.logs)
           ? candidateSystem as SystemState
           : seedSystem()
-        return { ...data, settings, filesystems, cwd, system, workspace, accountSetupComplete, toured: Boolean(data.toured) }
+        return {
+          ...data,
+          settings,
+          filesystems,
+          cwd,
+          system,
+          workspace,
+          accountSetupComplete,
+          accountCredential: isPasswordCredential(data.accountCredential) ? data.accountCredential : null,
+          toured: Boolean(data.toured),
+        }
       },
       partialize: (state) => ({
         settings: state.settings,
@@ -586,6 +601,7 @@ export const useOS = create<OSStore>()(
         system: state.system,
         workspace: state.workspace,
         accountSetupComplete: state.accountSetupComplete,
+        accountCredential: state.accountCredential,
         toured: state.toured,
       }),
     },

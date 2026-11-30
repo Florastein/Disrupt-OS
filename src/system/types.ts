@@ -64,6 +64,13 @@ export interface Settings {
   volume: number
 }
 
+export interface PasswordCredential {
+  algorithm: 'PBKDF2-SHA-256'
+  iterations: number
+  salt: string
+  hash: string
+}
+
 export interface FsNode {
   id: string
   name: string
