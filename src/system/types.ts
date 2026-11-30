@@ -151,6 +151,17 @@ export interface ChatMessage {
   at: number
 }
 
+export interface NoteEdit {
+  id: string
+  author: string
+  color: string
+  clientId: number
+  at: number
+  line: number
+  added: string
+  removed: string
+}
+
 export interface AppMeta {
   id: AppId
   name: string

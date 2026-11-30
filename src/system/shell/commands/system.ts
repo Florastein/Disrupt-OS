@@ -260,7 +260,7 @@ const neofetch: Command = {
   usage: 'neofetch',
   description: 'Show system information with flair',
   group: 'System',
-  run: () => {
+  run: (ctx) => {
     const state = useOS.getState()
     const fs = state.filesystems[state.workspace]
     const used = fs ? nodeSize(fs) : 0

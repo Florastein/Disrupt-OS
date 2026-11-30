@@ -2,7 +2,7 @@ import * as Y from 'yjs'
 import { WebsocketProvider } from 'y-websocket'
 import { IndexeddbPersistence } from 'y-indexeddb'
 import { Awareness, applyAwarenessUpdate, encodeAwarenessUpdate } from 'y-protocols/awareness'
-import type { ChatMessage, Collaborator } from './types'
+import type { ChatMessage, Collaborator, NoteEdit } from './types'
 
 export type CollabStatus = 'connecting' | 'connected' | 'local' | 'offline'
 
@@ -303,6 +303,17 @@ class CollabManager {
       if (endPrev > start) text.delete(start, endPrev - start)
       if (endNext > start) text.insert(start, next.slice(start, endNext))
     })
+  }
+
+  notesEdits(workspace: number): Y.Array<NoteEdit> {
+    return this.doc.getArray<NoteEdit>(`notes-edits-ws-${workspace}`)
+  }
+
+  recordNoteEdit(workspace: number, edit: NoteEdit) {
+    const edits = this.notesEdits(workspace)
+    edits.push([edit])
+    const max = 120
+    if (edits.length > max) edits.delete(0, edits.length - max)
   }
 
   chat(workspace: number): Y.Array<ChatMessage> {

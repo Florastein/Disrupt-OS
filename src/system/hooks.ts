@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
 import { collab } from './collab'
-import type { ChatMessage } from './types'
+import type { ChatMessage, NoteEdit } from './types'
 
 export function useCollab() {
   return useSyncExternalStore(collab.subscribe, collab.getSnapshot, collab.getSnapshot)
@@ -46,6 +46,18 @@ export function useChat(workspace: number) {
     return () => array.unobserve(observer)
   }, [workspace])
   return messages
+}
+
+export function useNoteEdits(workspace: number) {
+  const [edits, setEdits] = useState<NoteEdit[]>(() => collab.notesEdits(workspace).toArray())
+  useEffect(() => {
+    const array = collab.notesEdits(workspace)
+    setEdits(array.toArray())
+    const observer = () => setEdits(array.toArray())
+    array.observe(observer)
+    return () => array.unobserve(observer)
+  }, [workspace])
+  return edits
 }
 
 export function useNow(intervalMs = 1000) {
