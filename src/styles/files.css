@@ -14,6 +14,23 @@
   font-size: 11.5px;
 }
 
+.files-search--toolbar {
+  display: flex;
+  align-items: center;
+  flex: 0 1 160px;
+  min-width: 0;
+  height: 30px;
+}
+
+.files-search--toolbar[hidden] {
+  display: none;
+}
+
+.files-search--toolbar .field {
+  width: 100%;
+  min-width: 0;
+}
+
 .crumbs {
   display: flex;
   align-items: center;
@@ -218,12 +235,28 @@
 
 .fs-usage {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: 7px;
+  padding: 4px 9px 7px;
+}
+.fs-usage-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+.fs-usage-header .side-title {
+  padding: 0;
+}
+.fs-usage-percent {
+  color: var(--text-3);
+  font-size: 10px;
+  white-space: nowrap;
 }
 .fs-usage .bar {
-  width: 58px;
-  height: 4px;
+  width: 100%;
+  height: 6px;
   border-radius: 99px;
   background: var(--surface-3);
   overflow: hidden;
@@ -232,5 +265,17 @@
   display: block;
   height: 100%;
   background: var(--accent);
+}
+.fs-usage-details {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--text-3);
+  font-size: 10px;
+}
+.fs-usage-details strong {
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 600;
 }
 

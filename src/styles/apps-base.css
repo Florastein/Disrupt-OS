@@ -47,7 +47,11 @@
 }
 
 .app-toolbar--end {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   margin-left: auto;
+  min-width: 0;
 }
 
 .app-content {
@@ -68,6 +72,27 @@
   font-size: 10.5px;
   color: var(--text-3);
   background: rgba(255, 255, 255, 0.016);
+}
+
+.files-statusbar {
+  height: auto;
+  min-height: 32px;
+  padding-block: 2px;
+}
+
+.files-status-selection {
+  display: inline-flex;
+  gap: 10px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.files-status-selection > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .status-spacer {

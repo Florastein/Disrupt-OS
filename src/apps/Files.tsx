@@ -90,8 +90,14 @@ export function FilesApp({
   const [sortKey, setSortKey] = useState<SortKey>('name')
   const [sortAsc, setSortAsc] = useState(true)
   const [search, setSearch] = useState('')
+  const [searchOpen, setSearchOpen] = useState(false)
   const [ctx, setCtx] = useState<CtxState | null>(null)
   const searchRef = useRef<HTMLInputElement>(null)
+  const searchToggleRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (searchOpen) searchRef.current?.focus()
+  }, [searchOpen])
 
   const node = getNode(root, path)
   const items = useMemo(() => {
@@ -321,11 +327,16 @@ export function FilesApp({
     if (event.key === 'Escape') {
       setSelected(null)
       setSearch('')
+      if (searchOpen) {
+        setSearchOpen(false)
+        searchToggleRef.current?.focus()
+      }
     }
   }
 
   const isTrash = path === TRASH
   const usage = node ? nodeSize(node) : 0
+  const usagePercent = Math.min(100, (usage / QUOTA) * 100)
   const crumbs = path.split('/').filter(Boolean)
 
   if (!node) {
@@ -380,13 +391,25 @@ export function FilesApp({
         </div>
 
         <div className="side-group" style={{ marginTop: 'auto' }}>
-          <div className="side-title">Storage</div>
           <div className="fs-usage">
-            <div className="bar">
-              <span style={{ width: `${Math.min(100, (usage / QUOTA) * 100)}%` }} />
+            <div className="fs-usage-header">
+              <div className="side-title">Storage</div>
+              <span className="fs-usage-percent">{Math.round(usagePercent)}% used</span>
             </div>
-            <div className="side-title" style={{ padding: '6px 2px 0' }}>
-              {humanSize(usage)} of 512 MB
+            <div
+              className="bar"
+              role="meter"
+              aria-label="Workspace storage used"
+              aria-valuemin={0}
+              aria-valuemax={QUOTA}
+              aria-valuenow={usage}
+              aria-valuetext={`${humanSize(usage)} of ${humanSize(QUOTA)} used`}
+            >
+              <span style={{ width: `${usagePercent}%` }} />
+            </div>
+            <div className="fs-usage-details">
+              <strong>{humanSize(usage)}</strong>
+              <span>of {humanSize(QUOTA)}</span>
             </div>
           </div>
         </div>
@@ -423,30 +446,36 @@ export function FilesApp({
           </nav>
 
           <div className="app-toolbar--end">
-            <div className="files-search">
-              <Search size={13} />
+            <button
+              ref={searchToggleRef}
+              className="tb-btn"
+              onClick={() => {
+                if (searchOpen) {
+                  setSearch('')
+                  setSearchOpen(false)
+                } else {
+                  setSearchOpen(true)
+                }
+              }}
+              aria-label={searchOpen ? 'Close search' : 'Search this folder'}
+              aria-expanded={searchOpen}
+              aria-controls={`files-search-${windowId}`}
+              title={searchOpen ? 'Close search' : 'Search this folder'}
+            >
+              {searchOpen ? <X size={14} /> : <Search size={14} />}
+            </button>
+            <search id={`files-search-${windowId}`} className="files-search files-search--toolbar" hidden={!searchOpen}>
               <input
                 ref={searchRef}
                 className="field"
                 placeholder="Search"
+                type="search"
+                name="q"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 aria-label="Search this folder"
               />
-              {search ? (
-                <button className="icon-btn" onClick={() => setSearch('')} aria-label="Clear search">
-                  <X size={12} />
-                </button>
-              ) : null}
-            </div>
-            <div className="segmented" role="group" aria-label="View style">
-              <button className={view === 'grid' ? 'is-active' : ''} onClick={() => setView('grid')} aria-label="Grid view">
-                <LayoutGrid size={13} />
-              </button>
-              <button className={view === 'list' ? 'is-active' : ''} onClick={() => setView('list')} aria-label="List view">
-                <List size={13} />
-              </button>
-            </div>
+            </search>
             <button className="tb-btn" onClick={() => void newFolder()} aria-label="New folder" title="New folder">
               <VellumFolderIcon size={15} />
             </button>
@@ -551,16 +580,24 @@ export function FilesApp({
           )}
         </div>
 
-        <div className="app-statusbar">
+        <div className="app-statusbar files-statusbar">
           <span>{items.length} item{items.length === 1 ? '' : 's'}</span>
           {selectedNode ? (
-            <>
-              <span className="status-spacer" />
+            <span className="files-status-selection">
               <span>{selectedNode.name}</span>
               <span>·</span>
               <span>{fileInfo(selectedNode)}</span>
-            </>
+            </span>
           ) : null}
+          <span className="status-spacer" />
+          <div className="segmented" role="group" aria-label="View style">
+            <button className={view === 'grid' ? 'is-active' : ''} onClick={() => setView('grid')} aria-label="Grid view">
+              <LayoutGrid size={13} />
+            </button>
+            <button className={view === 'list' ? 'is-active' : ''} onClick={() => setView('list')} aria-label="List view">
+              <List size={13} />
+            </button>
+          </div>
         </div>
       </div>
 
