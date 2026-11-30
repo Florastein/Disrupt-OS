@@ -55,7 +55,7 @@ export function AccountSetup() {
         <p className="account-setup-eyebrow">DISRUPT OS · FIRST RUN</p>
         <h1 id="account-setup-title">Make this desktop yours</h1>
         <p className="account-setup-description">
-          Create a local account with a display name. Your profile stays in this browser; no password or online account is needed.
+          Create a local account with a display name and password, or continue as Guest. Your profile stays in this browser; no online account is needed.
         </p>
 
         <form className="account-setup-form" onSubmit={submit}>

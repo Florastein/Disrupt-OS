@@ -2074,10 +2074,6 @@
   margin: 0 auto 18px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 14px 30px rgba(0, 0, 0, 0.2);
 }
 
 .account-setup-eyebrow {
@@ -2150,6 +2146,36 @@
   color: rgba(255, 255, 255, 0.36);
 }
 
+.account-setup-password-toggle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.66);
+}
+.account-setup-password-toggle:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+.account-setup-password-toggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.account-setup-password-hint {
+  margin-top: -4px;
+  color: rgba(255, 255, 255, 0.52);
+  font-size: 11px;
+  line-height: 1.45;
+}
+.account-setup-error {
+  margin: 0;
+  color: #ffb7b7;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
 .account-setup-create,
 .account-setup-guest {
   min-height: 48px;
@@ -2167,8 +2193,8 @@
 
 .account-setup-create {
   margin-top: 7px;
-  color: #fff;
-  background: linear-gradient(110deg, #2585ff, #7658f5);
+  color: #3978e8;
+  background: #fff;
   box-shadow: 0 10px 24px rgba(39, 111, 245, 0.28);
 }
 
@@ -2190,6 +2216,11 @@
 .account-setup-guest:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 3px;
+}
+.account-setup-create:disabled,
+.account-setup-guest:disabled {
+  cursor: wait;
+  opacity: 0.65;
 }
 
 .account-setup-divider {
@@ -2264,6 +2295,88 @@
   letter-spacing: 0.01em;
 }
 
+.lock-password-form {
+  width: min(320px, calc(100vw - 48px));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 26px;
+}
+.lock-password-field {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 6px 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 13px;
+  background: rgba(9, 12, 20, 0.42);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+.lock-password-field:focus-within {
+  border-color: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.16);
+}
+.lock-password-field input {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+}
+.lock-password-field input::placeholder {
+  color: rgba(255, 255, 255, 0.58);
+}
+.lock-password-toggle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  color: rgba(255, 255, 255, 0.75);
+}
+.lock-password-toggle:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+.lock-password-toggle:focus-visible,
+.lock-password-submit:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.lock-password-error {
+  margin: -2px 2px 0;
+  color: #ffe0e0;
+  font-size: 12px;
+  text-align: left;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+}
+.lock-password-submit {
+  min-height: 46px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+.lock-password-submit:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+.lock-password-submit:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
 .lock-actions {
   position: absolute;
   right: 24px;
@@ -2290,6 +2403,12 @@
 }
 .lock-user:disabled {
   opacity: 0.6;
+}
+.lock-actions > div.lock-user {
+  cursor: default;
+}
+.lock-actions > div.lock-user:hover {
+  opacity: 1;
 }
 .lock-user:focus-visible {
   outline: 2px solid #fff;
