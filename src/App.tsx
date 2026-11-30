@@ -13,13 +13,15 @@ import { MissionControl } from './components/MissionControl'
 import { CollaboratorsPanel } from './components/CollaboratorsPanel'
 import { Toasts } from './components/Toasts'
 import { Dialog } from './components/Dialog'
+import { AccountSetup } from './components/AccountSetup'
 
 export default function App() {
   const booted = useOS((s) => s.booted)
   const locked = useOS((s) => s.locked)
+  const accountSetupComplete = useOS((s) => s.accountSetupComplete)
+  const toured = useOS((s) => s.toured)
   const overlay = useOS((s) => s.overlay)
   const settings = useOS((s) => s.settings)
-  const toured = useOS((s) => s.toured)
   const workspace = useOS((s) => s.workspace)
   const activeId = useOS((s) => s.activeId)
   const windows = useOS((s) => s.windows)
@@ -74,20 +76,20 @@ export default function App() {
     if (!booted) return
     const state = useOS.getState()
     state.ensureWorkspaces()
-    if (!state.toured) {
-      state.setToured()
-      state.openApp('welcome')
-    }
-    if (sessionStorage.getItem('lumen-session') === '1') state.unlock()
-  }, [booted])
+    if (state.accountSetupComplete && sessionStorage.getItem('lumen-session') === '1') state.unlock()
+  }, [booted, accountSetupComplete])
 
   useEffect(() => {
-    if (booted && !toured) return
-  }, [booted, toured])
+    if (!booted || locked || !accountSetupComplete || toured) return
+    const state = useOS.getState()
+    state.setToured()
+    state.openApp('welcome')
+  }, [booted, locked, accountSetupComplete, toured])
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       const state = useOS.getState()
+      if (!state.booted || !state.accountSetupComplete || state.locked) return
       const mod = event.metaKey || event.ctrlKey
 
       if (event.key === 'Escape') {
@@ -199,6 +201,8 @@ export default function App() {
     >
       {!booted ? (
         <BootScreen />
+      ) : !accountSetupComplete ? (
+        <AccountSetup />
       ) : locked ? (
         <LockScreen />
       ) : (

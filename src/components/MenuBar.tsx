@@ -130,7 +130,7 @@ export function MenuBar() {
     : [
         { label: 'No active window', disabled: true },
         { separator: true },
-        { label: 'Open Files', action: () => openApp('files') },
+        { label: 'Open Vellum', action: () => openApp('files') },
         { label: 'Open Terminal', action: () => openApp('terminal') },
       ]
 

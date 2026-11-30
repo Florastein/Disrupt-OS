@@ -156,6 +156,7 @@ export interface AppMeta {
   name: string
   tagline: string
   icon: LucideIcon
+  iconSrc?: string
   tile: string
   defaultSize: [number, number]
   minSize: [number, number]

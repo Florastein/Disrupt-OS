@@ -21,16 +21,16 @@ export function AppTile({
   const Icon = app.icon
   return (
     <span
-      className={`app-tile ${className}`}
+      className={`app-tile ${app.iconSrc ? 'app-tile-image-only' : ''} ${className}`}
       style={{
         width: size,
         height: size,
         borderRadius: radius ?? Math.round(size * 0.26),
-        background: app.tile,
+        background: app.iconSrc ? 'transparent' : app.tile,
       }}
       aria-hidden
     >
-      <Icon />
+      {app.iconSrc ? <img className="app-tile-image" src={app.iconSrc} alt="" /> : <Icon />}
     </span>
   )
 }

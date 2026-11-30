@@ -16,9 +16,10 @@ import type { AppId, AppMeta } from './types'
 export const APPS: Record<AppId, AppMeta> = {
   files: {
     id: 'files',
-    name: 'Files',
+    name: 'Vellum',
     tagline: 'Browse the sandbox filesystem',
     icon: FolderOpen,
+    iconSrc: '/file_manager_icon.svg',
     tile: 'linear-gradient(150deg, #5ac8fa 0%, #0a84ff 55%, #1e5bd6 100%)',
     defaultSize: [960, 620],
     minSize: [620, 400],

@@ -84,8 +84,8 @@ export function Dock() {
               onClick={(event) => launch(appId, event)}
               aria-label={`Open ${app.name}`}
             >
-              <div className="dock-icon" style={{ background: app.tile }}>
-                <Icon />
+              <div className={`dock-icon ${app.iconSrc ? 'dock-icon-image-only' : ''}`} style={{ background: app.iconSrc ? 'transparent' : app.tile }}>
+                {app.iconSrc ? <img className="dock-icon-image" src={app.iconSrc} alt="" /> : <Icon />}
               </div>
               {running ? <span className="running-dot" /> : null}
               <span className="dock-tip">{app.name}</span>

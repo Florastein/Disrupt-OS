@@ -8,6 +8,7 @@ Disrupt OS is a browser-native desktop environment with movable windows, isolate
 ## Features
 
 - Desktop shell with a dock, menu bar, app windows, window snapping, and Mission Control.
+- First-run local account setup, with a Guest option that skips to the lock screen.
 - Virtual filesystems kept separate by workspace and saved in the browser.
 - Bash-like terminal with commands, pipes, redirection, aliases, and a virtual filesystem. Commands do not access your host filesystem.
 - Shared notes and chat powered by Yjs, with browser-local collaboration and an optional WebSocket server.

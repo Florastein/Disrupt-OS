@@ -53,7 +53,7 @@ export function LockScreen() {
         <Avatar name={settings.displayName} color={settings.userColor} size={74} className="lock-avatar" />
         <div className="lock-name">{settings.displayName}</div>
         <div className="lock-hint">
-          Sandboxed session · Workspace {useOS.getState().workspace}
+          {settings.displayName === 'Guest' ? 'Guest account' : 'Local account'} · Workspace {useOS.getState().workspace}
         </div>
         <button
           className="lock-unlock"

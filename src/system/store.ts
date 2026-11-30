@@ -92,6 +92,8 @@ interface OSStore {
   removeContainer: (id: string) => void
   addLog: (line: string) => void
 
+  accountSetupComplete: boolean
+  finishAccountSetup: (displayName: string) => void
   toured: boolean
   setToured: () => void
 }
@@ -528,15 +530,28 @@ export const useOS = create<OSStore>()(
         set({ system: { ...state.system, logs: [...state.system.logs, line].slice(-200) } })
       },
 
+      accountSetupComplete: false,
+      finishAccountSetup: (displayName) => {
+        const name = displayName.trim().slice(0, 28) || 'Guest'
+        set({
+          settings: { ...get().settings, displayName: name },
+          accountSetupComplete: true,
+          locked: true,
+        })
+      },
       toured: false,
       setToured: () => set({ toured: true }),
     }),
     {
       name: 'lumen-os-v1',
-      version: 2,
+      version: 3,
       storage: createJSONStorage(() => localStorage),
       migrate: (persisted) => {
-        const data = persisted && typeof persisted === 'object' ? persisted as Partial<OSStore> : {}
+        const legacyData = persisted && typeof persisted === 'object' ? persisted as Record<string, unknown> : {}
+        const accountSetupComplete = typeof legacyData.accountSetupComplete === 'boolean'
+          ? legacyData.accountSetupComplete
+          : Boolean(legacyData.toured)
+        const data = legacyData as Partial<OSStore>
         const settings = data.settings && typeof data.settings === 'object'
           ? { ...DEFAULT_SETTINGS, ...data.settings }
           : { ...DEFAULT_SETTINGS }
@@ -562,7 +577,7 @@ export const useOS = create<OSStore>()(
           && Array.isArray(candidateSystem.containers) && Array.isArray(candidateSystem.logs)
           ? candidateSystem as SystemState
           : seedSystem()
-        return { ...data, settings, filesystems, cwd, system, workspace, toured: Boolean(data.toured) }
+        return { ...data, settings, filesystems, cwd, system, workspace, accountSetupComplete, toured: Boolean(data.toured) }
       },
       partialize: (state) => ({
         settings: state.settings,
@@ -570,6 +585,7 @@ export const useOS = create<OSStore>()(
         cwd: state.cwd,
         system: state.system,
         workspace: state.workspace,
+        accountSetupComplete: state.accountSetupComplete,
         toured: state.toured,
       }),
     },
