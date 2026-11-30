@@ -1,0 +1,246 @@
+:root {
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI Variable Display', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', ui-monospace, Menlo, Consolas, monospace;
+
+  --menubar-h: 32px;
+  --dock-gap: 10px;
+  --radius-window: 16px;
+  --radius-panel: 22px;
+  --radius-tile: 11px;
+  --radius-control: 9px;
+
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 110ms;
+  --dur-fast: 170ms;
+  --dur-med: 260ms;
+
+  --accent: #0a84ff;
+  --accent-rgb: 10, 132, 255;
+  --accent-soft: rgba(10, 132, 255, 0.16);
+  --accent-strong: rgba(10, 132, 255, 0.3);
+  --accent-contrast: #ffffff;
+
+  --text: rgba(255, 255, 255, 0.94);
+  --text-2: rgba(255, 255, 255, 0.66);
+  --text-3: rgba(255, 255, 255, 0.42);
+  --text-inverse: #0b0c12;
+
+  --bg-screen: #05060a;
+  --glass-tint: 20, 23, 33;
+  --glass-alpha: 0.52;
+  --glass-blur: 40px;
+  --glass-sat: 180%;
+  --glass-border: rgba(255, 255, 255, 0.13);
+  --glass-highlight: rgba(255, 255, 255, 0.22);
+  --glass-shadow: rgba(0, 0, 0, 0.55);
+
+  --hairline: rgba(255, 255, 255, 0.09);
+  --hairline-strong: rgba(255, 255, 255, 0.16);
+  --surface: rgba(18, 21, 31, 0.72);
+  --surface-solid: #12141d;
+  --surface-2: rgba(255, 255, 255, 0.055);
+  --surface-3: rgba(255, 255, 255, 0.09);
+
+  --window-bg: rgba(19, 22, 32, 0.9);
+  --window-border: rgba(255, 255, 255, 0.14);
+  --window-chrome: rgba(30, 34, 47, 0.72);
+
+  --shadow-window:
+    0 38px 90px -28px rgba(0, 0, 0, 0.85),
+    0 12px 34px -14px rgba(0, 0, 0, 0.5),
+    0 0 0 0.5px rgba(0, 0, 0, 0.6);
+  --shadow-float:
+    0 24px 64px -22px rgba(0, 0, 0, 0.7),
+    0 0 0 0.5px rgba(0, 0, 0, 0.4);
+  --shadow-dock:
+    0 30px 80px -22px rgba(0, 0, 0, 0.85),
+    0 0 0 0.5px rgba(255, 255, 255, 0.06);
+
+  --focus-ring: 0 0 0 3px rgba(10, 132, 255, 0.42);
+  --scrollbar: rgba(255, 255, 255, 0.18);
+  --selection: rgba(10, 132, 255, 0.36);
+  --success: #30d158;
+  --warning: #ff9f0a;
+  --danger: #ff453a;
+  --purple: #bf5af2;
+  --pink: #ff375f;
+  --teal: #5ac8fa;
+  --radius-pill: 999px;
+
+  --screen-brightness: 100%;
+  --dock-size: 52px;
+  --terminal-font-size: 13px;
+}
+
+.os-root[data-accent='purple'] {
+  --accent: #bf5af2;
+  --accent-rgb: 191, 90, 242;
+  --accent-soft: rgba(191, 90, 242, 0.16);
+  --accent-strong: rgba(191, 90, 242, 0.3);
+  --focus-ring: 0 0 0 3px rgba(191, 90, 242, 0.42);
+  --selection: rgba(191, 90, 242, 0.36);
+}
+.os-root[data-accent='pink'] {
+  --accent: #ff375f;
+  --accent-rgb: 255, 55, 95;
+  --accent-soft: rgba(255, 55, 95, 0.16);
+  --accent-strong: rgba(255, 55, 95, 0.3);
+  --focus-ring: 0 0 0 3px rgba(255, 55, 95, 0.42);
+  --selection: rgba(255, 55, 95, 0.36);
+}
+.os-root[data-accent='green'] {
+  --accent: #30d158;
+  --accent-rgb: 48, 209, 88;
+  --accent-soft: rgba(48, 209, 88, 0.16);
+  --accent-strong: rgba(48, 209, 88, 0.3);
+  --focus-ring: 0 0 0 3px rgba(48, 209, 88, 0.42);
+  --selection: rgba(48, 209, 88, 0.36);
+}
+.os-root[data-accent='orange'] {
+  --accent: #ff9f0a;
+  --accent-rgb: 255, 159, 10;
+  --accent-soft: rgba(255, 159, 10, 0.16);
+  --accent-strong: rgba(255, 159, 10, 0.3);
+  --focus-ring: 0 0 0 3px rgba(255, 159, 10, 0.42);
+  --selection: rgba(255, 159, 10, 0.36);
+}
+.os-root[data-accent='graphite'] {
+  --accent: #9aa0ae;
+  --accent-rgb: 154, 160, 174;
+  --accent-soft: rgba(154, 160, 174, 0.18);
+  --accent-strong: rgba(154, 160, 174, 0.32);
+  --focus-ring: 0 0 0 3px rgba(154, 160, 174, 0.42);
+  --selection: rgba(154, 160, 174, 0.36);
+}
+
+.os-root[data-appearance='light'] {
+  color-scheme: light;
+  --text: rgba(22, 23, 28, 0.94);
+  --text-2: rgba(22, 23, 28, 0.62);
+  --text-3: rgba(22, 23, 28, 0.38);
+  --text-inverse: #ffffff;
+  --glass-tint: 248, 249, 253;
+  --glass-alpha: 0.62;
+  --glass-border: rgba(20, 24, 34, 0.12);
+  --glass-highlight: rgba(255, 255, 255, 0.75);
+  --glass-shadow: rgba(20, 25, 40, 0.24);
+  --hairline: rgba(20, 24, 34, 0.08);
+  --hairline-strong: rgba(20, 24, 34, 0.14);
+  --surface: rgba(255, 255, 255, 0.74);
+  --surface-solid: #f4f5f9;
+  --surface-2: rgba(20, 24, 34, 0.05);
+  --surface-3: rgba(20, 24, 34, 0.09);
+  --window-bg: rgba(250, 250, 253, 0.9);
+  --window-border: rgba(20, 24, 34, 0.12);
+  --window-chrome: rgba(244, 245, 250, 0.8);
+  --shadow-window:
+    0 40px 90px -30px rgba(20, 30, 50, 0.35),
+    0 12px 30px -16px rgba(20, 30, 50, 0.18),
+    0 0 0 0.5px rgba(20, 30, 50, 0.08);
+  --shadow-float:
+    0 24px 60px -24px rgba(20, 30, 50, 0.3),
+    0 0 0 0.5px rgba(20, 30, 50, 0.08);
+  --shadow-dock:
+    0 28px 70px -24px rgba(20, 30, 50, 0.36),
+    0 0 0 0.5px rgba(255, 255, 255, 0.7);
+  --scrollbar: rgba(20, 24, 34, 0.2);
+  --bg-screen: #d8dbe4;
+}
+
+.os-root[data-appearance='light'] .menubar {
+  color: #14151a;
+}
+
+.os-root.reduce-transparency {
+  --glass-alpha: 0.96;
+  --glass-blur: 0px;
+  --window-bg: var(--surface-solid);
+}
+
+.os-root[data-appearance='light'].reduce-transparency {
+  --glass-alpha: 0.99;
+  --window-bg: #f7f8fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-ui);
+  background: var(--bg-screen);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: default;
+  border: 0;
+  background: none;
+}
+
+::selection {
+  background: var(--selection);
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 99px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-3);
+  background-clip: content-box;
+}
+
+.os-root.reduce-motion *,
+.os-root.reduce-motion *::before,
+.os-root.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wallpaper .wp-layer {
+    animation: none !important;
+  }
+}

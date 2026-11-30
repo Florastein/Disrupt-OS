@@ -1,0 +1,37 @@
+{
+  "name": "lumen-os",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A browser-native, collaborative desktop operating system with a sandboxed terminal.",
+  "scripts": {
+    "dev": "concurrently -k -n web,collab -c cyan,magenta \"vite\" \"node server/collab.mjs\"",
+    "dev:web": "vite",
+    "server": "node server/collab.mjs",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit --pretty",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "framer-motion": "^12.0.0",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "ws": "^8.18.0",
+    "y-indexeddb": "^9.0.12",
+    "y-protocols": "^1.0.6",
+    "y-websocket": "^2.1.0",
+    "yjs": "^13.6.20",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/ws": "^8.5.13",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  }
+}

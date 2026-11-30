@@ -1,0 +1,76 @@
+import { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
+import { Lock, Orbit } from 'lucide-react'
+import { useOS } from '../system/store'
+import { useNow } from '../system/hooks'
+import { rememberSession } from '../system/session'
+import { Avatar, formatDateLong, formatTimeShort } from './ui'
+
+export function LockScreen() {
+  const settings = useOS((s) => s.settings)
+  const unlock = useOS((s) => s.unlock)
+  const [busy, setBusy] = useState(false)
+
+  const now = useNow(1000 * 15)
+
+  const doUnlock = () => {
+    if (busy) return
+    setBusy(true)
+    window.setTimeout(() => {
+      rememberSession()
+      unlock()
+    }, 420)
+  }
+
+  useEffect(() => {
+    const handler = (event: KeyboardEvent) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault()
+        doUnlock()
+      }
+    }
+    window.addEventListener('keydown', handler)
+    return () => window.removeEventListener('keydown', handler)
+  })
+
+  return (
+    <motion.div
+      className="lock"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0, filter: 'blur(16px)' }}
+      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+      onClick={doUnlock}
+    >
+      <div className="lock-time">{formatTimeShort(now)}</div>
+      <div className="lock-date">{formatDateLong(now)}</div>
+
+      <div className="lock-user">
+        <Avatar name={settings.displayName} color={settings.userColor} size={74} className="lock-avatar" />
+        <div className="lock-name">{settings.displayName}</div>
+        <div className="lock-hint">
+          Sandboxed session · Workspace {useOS.getState().workspace}
+        </div>
+        <button
+          className="lock-unlock"
+          onClick={(event) => {
+            event.stopPropagation()
+            doUnlock()
+          }}
+          disabled={busy}
+          aria-label="Unlock Lumen OS"
+        >
+          {busy ? 'Unlocking…' : 'Click to unlock'}
+        </button>
+      </div>
+
+      <div className="lock-foot">
+        <Orbit size={12} />
+        <span>LUMEN OS 1.0</span>
+        <span>·</span>
+        <Lock size={10} />
+        <span>No host access</span>
+      </div>
+    </motion.div>
+  )
+}
