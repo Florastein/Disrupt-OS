@@ -198,13 +198,13 @@ function makeTab(cwd: string, workspace: number): TermTab {
   }
 }
 
-function makeSession(workspace: number, cwd: string): ShellSession {
+function makeSession(workspace: number, cwd: string, userName: string): ShellSession {
   return {
     cwd,
     env: {
-      USER: 'lumen',
-      LOGNAME: 'lumen',
-      HOSTNAME: 'lumen',
+      USER: userName,
+      LOGNAME: userName,
+      HOSTNAME: 'disrupt',
       HOME,
       SHELL: '/bin/lumen',
       TERM: 'xterm-256color',
@@ -233,6 +233,7 @@ export function TerminalApp({
   initialCommand?: string
 }) {
   const storedCwd = useOS((s) => s.cwd[workspace])
+  const accountName = useOS((s) => s.settings.displayName.trim() || 'Guest')
   const closeWindow = useOS((s) => s.closeWindow)
   const notify = useOS((s) => s.notify)
   const setCwd = useOS((s) => s.setCwd)
@@ -269,9 +270,12 @@ export function TerminalApp({
   const ensureSession = (tab: TermTab): ShellSession => {
     let session = sessions.current.get(tab.id)
     if (!session) {
-      session = makeSession(workspace, tab.cwd)
+      session = makeSession(workspace, tab.cwd, accountName)
       sessions.current.set(tab.id, session)
     }
+    session.env.USER = accountName
+    session.env.LOGNAME = accountName
+    session.env.HOSTNAME = 'disrupt'
     session.cwd = tab.cwd
     return session
   }
@@ -496,8 +500,8 @@ export function TerminalApp({
     }
   }
 
-  const promptUser = 'lumen'
-  const promptHost = 'lumen'
+  const promptUser = accountName
+  const promptHost = 'disrupt'
 
   return (
     <div className="term">

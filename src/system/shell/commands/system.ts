@@ -22,7 +22,7 @@ function uptimeText(): string {
 }
 
 function userHost(ctx: CommandContext): string {
-  return `${ctx.session.env.USER ?? 'lumen'}@${ctx.session.env.HOSTNAME ?? 'lumen'}`
+  return `${ctx.session.env.USER ?? 'Guest'}@${ctx.session.env.HOSTNAME ?? 'disrupt'}`
 }
 
 function terminalWidth(): number {
@@ -34,7 +34,7 @@ const whoami: Command = {
   usage: 'whoami',
   description: 'Print the effective user',
   group: 'System',
-  run: (ctx) => ({ stdout: `${ctx.session.env.USER ?? 'lumen'}\n` }),
+  run: (ctx) => ({ stdout: `${ctx.session.env.USER ?? 'Guest'}\n` }),
 }
 
 const hostname: Command = {
@@ -42,7 +42,7 @@ const hostname: Command = {
   usage: 'hostname',
   description: 'Print the sandbox hostname',
   group: 'System',
-  run: (ctx) => ({ stdout: `${ctx.session.env.HOSTNAME ?? 'lumen'}\n` }),
+  run: (ctx) => ({ stdout: `${ctx.session.env.HOSTNAME ?? 'disrupt'}\n` }),
 }
 
 const id: Command = {
@@ -50,11 +50,14 @@ const id: Command = {
   usage: 'id',
   description: 'Print user and group identities',
   group: 'System',
-  run: () => ({
-    stdout:
-      'uid=1000(lumen) gid=1000(lumen) groups=1000(lumen),27(sandbox),999(collab)\n' +
-      paint('note: identities are virtual; the sandbox has no host privileges\n', A.gray),
-  }),
+  run: (ctx) => {
+    const user = ctx.session.env.USER ?? 'Guest'
+    return {
+      stdout:
+        `uid=1000(${user}) gid=1000(${user}) groups=1000(${user}),27(sandbox),999(collab)\n` +
+        paint('note: identities are virtual; the sandbox has no host privileges\n', A.gray),
+    }
+  },
 }
 
 const uname: Command = {
@@ -276,7 +279,7 @@ const neofetch: Command = {
       '          ▀▀▀▀▀          ',
     ].map((line) => paint(line, A.accent))
     const info = [
-      paint('lumen', A.bold, A.accent) + paint('@', A.gray) + paint('lumen', A.bold, A.accent),
+      paint(userHost(ctx), A.bold, A.accent),
       paint('──────────────────────────────', A.gray),
       `${paint('OS', A.bold)}: Disrupt OS 1.0 (Liquid) x86_64`,
       `${paint('Host', A.bold)}: browser-native desktop`,
