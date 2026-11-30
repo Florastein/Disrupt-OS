@@ -32,18 +32,14 @@
   inset: 0;
   overflow: hidden;
   background-color: #05070d;
-  background-image: var(--wp-gradient);
+  background-image: var(--wallpaper-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .wallpaper .wp-layer {
-  position: absolute;
-  width: 78vmax;
-  height: 78vmax;
-  border-radius: 50%;
-  filter: blur(90px);
-  opacity: 0.5;
-  mix-blend-mode: screen;
-  will-change: transform;
+  display: none;
 }
 
 .wallpaper .wp-layer-1 {
@@ -1965,7 +1961,11 @@
   align-items: center;
   justify-content: center;
   gap: 0;
-  background: rgba(3, 4, 8, 0.3);
+  background-color: rgba(3, 4, 8, 0.3);
+  background-image: linear-gradient(rgba(3, 4, 8, 0.38), rgba(3, 4, 8, 0.48)), var(--wallpaper-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   -webkit-backdrop-filter: blur(42px) saturate(130%);
   backdrop-filter: blur(42px) saturate(130%);
   animation: lock-in 0.5s var(--ease-out);

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import type { CSSProperties } from 'react'
 import { motion } from 'framer-motion'
 import { Lock } from 'lucide-react'
 import { useOS } from '../system/store'
@@ -6,6 +7,7 @@ import { useNow } from '../system/hooks'
 import { rememberSession } from '../system/session'
 import { Avatar, formatDateLong, formatTimeShort } from './ui'
 import { BrandMark } from './BrandMark'
+import { wallpaperImage } from './Wallpaper'
 
 export function LockScreen() {
   const settings = useOS((s) => s.settings)
@@ -37,6 +39,7 @@ export function LockScreen() {
   return (
     <motion.div
       className="lock"
+      style={{ '--wallpaper-image': `url("${wallpaperImage}")` } as CSSProperties}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, filter: 'blur(16px)' }}

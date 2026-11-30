@@ -1,12 +1,16 @@
 import type { CSSProperties } from 'react'
 import type { WallpaperId } from '../system/types'
 
+export const wallpaperImage = new URL('../wallpaper.jpg', import.meta.url).href
+
 export function Wallpaper({ id }: { id: WallpaperId }) {
   return (
-    <div className="wallpaper" data-wp={id} aria-hidden>
-      <div className="wp-layer wp-layer-1" />
-      <div className="wp-layer wp-layer-2" />
-      <div className="wp-layer wp-layer-3" />
+    <div
+      className="wallpaper"
+      data-wp={id}
+      style={{ '--wallpaper-image': `url("${wallpaperImage}")` } as CSSProperties}
+      aria-hidden
+    >
       <div className="wp-vignette" />
       <div className="wp-grain" />
     </div>
