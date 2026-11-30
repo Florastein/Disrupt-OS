@@ -7,8 +7,6 @@ import {
   ClipboardCopy,
   Download,
   FilePlus2,
-  FolderOpen,
-  FolderPlus,
   Home,
   Image as ImageIcon,
   Info,
@@ -36,6 +34,7 @@ import {
   writeFile,
 } from '../system/fs'
 import { useOS } from '../system/store'
+import { VellumFolderIcon } from '../components/VellumFolderIcon'
 import { useWindowTitle, copyText, EmptyState, FileGlyph, fileInfo, openNode } from './shared'
 
 type SortKey = 'name' | 'kind' | 'modified'
@@ -332,7 +331,7 @@ export function FilesApp({
   if (!node) {
     return (
       <div className="files">
-        <EmptyState icon={FolderOpen} title="Folder not found">
+        <EmptyState icon="vellum" title="Folder not found">
           This location no longer exists in the workspace.
           <button className="btn btn-sm" style={{ marginTop: 12 }} onClick={() => navigate(HOME)}>
             Go Home
@@ -349,7 +348,7 @@ export function FilesApp({
           <div className="side-title">Favorites</div>
           {[
             { label: 'Home', path: HOME, icon: Home },
-            { label: 'Documents', path: joinPath(HOME, 'Documents'), icon: FolderOpen },
+            { label: 'Documents', path: joinPath(HOME, 'Documents'), icon: 'vellum' },
             { label: 'Pictures', path: joinPath(HOME, 'Pictures'), icon: ImageIcon },
             { label: 'Downloads', path: joinPath(HOME, 'Downloads'), icon: Download },
           ].map((entry) => (
@@ -358,7 +357,7 @@ export function FilesApp({
               className={`side-item ${path === entry.path ? 'is-active' : ''}`}
               onClick={() => navigate(entry.path)}
             >
-              <entry.icon size={14} />
+              {entry.icon === 'vellum' ? <VellumFolderIcon size={15} /> : <entry.icon size={14} />}
               <span>{entry.label}</span>
             </button>
           ))}
@@ -367,7 +366,7 @@ export function FilesApp({
         <div className="side-group">
           <div className="side-title">Workspace</div>
           <button className={`side-item ${path === '/' ? 'is-active' : ''}`} onClick={() => navigate('/')}>
-            <FolderOpen size={14} />
+            <VellumFolderIcon size={15} />
             <span>Disrupt Drive</span>
             <span className="side-badge">ws{workspace}</span>
           </button>
@@ -449,7 +448,7 @@ export function FilesApp({
               </button>
             </div>
             <button className="tb-btn" onClick={() => void newFolder()} aria-label="New folder" title="New folder">
-              <FolderPlus size={15} />
+              <VellumFolderIcon size={15} />
             </button>
             <button className="tb-btn" onClick={() => void newFile()} aria-label="New file" title="New file">
               <FilePlus2 size={15} />
@@ -473,7 +472,7 @@ export function FilesApp({
         <div className="app-content" style={{ padding: 0 }}>
           {items.length === 0 ? (
             <div className="files-empty">
-              <EmptyState icon={search ? Search : FolderOpen} title={search ? 'No matches' : isTrash ? 'Trash is empty' : 'Nothing here yet'}>
+              <EmptyState icon={search ? Search : 'vellum'} title={search ? 'No matches' : isTrash ? 'Trash is empty' : 'Nothing here yet'}>
                 {search ? `Nothing matching “${search}” in this folder.` : 'Create a folder or drag your work in from the terminal.'}
               </EmptyState>
             </div>
@@ -520,7 +519,7 @@ export function FilesApp({
             <div className="file-grid">
               {items.map((item) => {
                 const target = joinPath(path, item.name)
-                const visual = item.type === 'dir' ? 'ft-icon' : 'ft-icon ft-icon--file'
+                const visual = item.type === 'dir' ? 'ft-icon--folder' : 'ft-icon--file'
                 const image = item.mime?.startsWith('image/') ? 'ft-icon--img' : ''
                 return (
                   <button
@@ -539,7 +538,7 @@ export function FilesApp({
                       {isImageNode(item) && item.content ? (
                         <img src={svgDataUrl(item.content)} alt="" />
                       ) : item.type === 'dir' ? (
-                        <FolderOpen size={28} strokeWidth={1.5} />
+                        <VellumFolderIcon size={36} />
                       ) : (
                         <FileGlyph node={item} size={30} />
                       )}

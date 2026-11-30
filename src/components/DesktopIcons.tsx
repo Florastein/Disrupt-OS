@@ -5,12 +5,14 @@ import { HOME, TRASH } from '../system/fs'
 import { useOS } from '../system/store'
 import { useCollab, useNow, useNotesTitle, useSharedNotes, useSystemStats } from '../system/hooks'
 import { APP_GRADIENTS, Avatar, formatDateLong, formatTimeShort, truncate } from './ui'
+import { VellumFolderIcon } from './VellumFolderIcon'
 
 interface DeskItem {
   id: string
   label: string
   icon: typeof FolderOpen
   tile: string
+  iconSrc?: boolean
   action: () => void
 }
 
@@ -34,7 +36,8 @@ export function DesktopIcons() {
       id: 'home',
       label: 'Home',
       icon: FolderOpen,
-      tile: APP_GRADIENTS.folder,
+      tile: 'transparent',
+      iconSrc: true,
       action: () => openApp('files', { path: HOME }),
     },
     {
@@ -80,8 +83,8 @@ export function DesktopIcons() {
           aria-label={`Open ${item.label}`}
           title={item.label}
         >
-          <span className="di-tile" style={{ background: item.tile }}>
-            <item.icon />
+          <span className={`di-tile ${item.iconSrc ? 'di-tile-vellum' : ''}`} style={{ background: item.tile }}>
+            {item.iconSrc ? <VellumFolderIcon size={38} /> : <item.icon />}
           </span>
           <span className="di-label">{item.label}</span>
         </button>

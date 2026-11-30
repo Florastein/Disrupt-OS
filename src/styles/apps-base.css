@@ -112,6 +112,11 @@
   flex: none;
   opacity: 0.9;
 }
+.side-item .vellum-folder-icon {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
 
 .side-item:hover {
   background: var(--surface-2);
@@ -294,6 +299,11 @@ input[type='range'].slider::-moz-range-thumb {
   width: 34px;
   height: 34px;
   opacity: 0.5;
+}
+.empty-state .empty-state-vellum-icon {
+  width: 34px;
+  height: 34px;
+  opacity: 0.8;
 }
 .empty-state h4 {
   margin: 0;

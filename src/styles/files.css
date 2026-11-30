@@ -97,6 +97,16 @@
   width: 25px;
   height: 25px;
 }
+.ft-icon--folder {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.ft-icon--folder .vellum-folder-icon {
+  width: 76%;
+  height: 76%;
+  object-fit: contain;
+}
 .ft-icon--file {
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.06));
   color: var(--text-2);

@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react'
-import { FolderOpen, Images, Search } from 'lucide-react'
+import { Images, Search } from 'lucide-react'
 import { HOME, basename, getNode, isImage, joinPath, svgDataUrl, walk } from '../system/fs'
 import type { FsNode } from '../system/types'
 import { useOS } from '../system/store'
 import { EmptyState, useWindowTitle } from './shared'
+import { VellumFolderIcon } from '../components/VellumFolderIcon'
 
 interface Artwork {
   path: string
@@ -55,7 +56,7 @@ export function GalleryApp({ windowId, workspace }: { windowId: string; workspac
               {query ? `Nothing matching “${query}”.` : 'Drop images into Pictures from the terminal or Files to see them here.'}
               <div style={{ marginTop: 14 }}>
                 <button className="btn btn-sm" onClick={() => openApp('files', { path: joinPath(HOME, 'Pictures') })}>
-                  <FolderOpen size={13} /> Open Pictures
+                  <VellumFolderIcon size={14} /> Open Pictures
                 </button>
               </div>
             </EmptyState>

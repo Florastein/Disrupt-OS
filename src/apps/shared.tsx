@@ -1,9 +1,10 @@
 import { useEffect } from 'react'
 import type { ReactNode } from 'react'
-import { File, FileCode2, FileText, Folder, Image as ImageIcon, type LucideIcon } from 'lucide-react'
+import { File, FileCode2, FileText, Image as ImageIcon, type LucideIcon } from 'lucide-react'
 import type { FsNode, WindowState } from '../system/types'
 import { isImage, isText } from '../system/fs'
 import { useOS } from '../system/store'
+import { VellumFolderIcon } from '../components/VellumFolderIcon'
 
 export function useWindowTitle(windowId: string, title: string) {
   const setWindowTitle = useOS((s) => s.setWindowTitle)
@@ -12,8 +13,7 @@ export function useWindowTitle(windowId: string, title: string) {
   }, [windowId, title, setWindowTitle])
 }
 
-export function nodeIcon(node: FsNode): LucideIcon {
-  if (node.type === 'dir') return Folder
+function nodeIcon(node: FsNode): LucideIcon {
   if (isImage(node)) return ImageIcon
   if (node.mime?.includes('json') || node.mime?.includes('javascript') || node.name.match(/\.(ts|tsx|js|jsx|css|html|sh)$/)) return FileCode2
   if (isText(node)) return FileText
@@ -29,6 +29,7 @@ export function nodeIconColor(node: FsNode): string {
 }
 
 export function FileGlyph({ node, size = 16 }: { node: FsNode; size?: number }) {
+  if (node.type === 'dir') return <VellumFolderIcon size={size} />
   const Icon = nodeIcon(node)
   return <Icon size={size} style={{ color: nodeIconColor(node), flex: 'none' }} />
 }
@@ -84,13 +85,13 @@ export function EmptyState({
   title,
   children,
 }: {
-  icon: LucideIcon
+  icon: LucideIcon | 'vellum'
   title: string
   children?: ReactNode
 }) {
   return (
     <div className="empty-state">
-      <Icon size={30} strokeWidth={1.4} />
+      {Icon === 'vellum' ? <VellumFolderIcon size={34} className="empty-state-vellum-icon" /> : <Icon size={30} strokeWidth={1.4} />}
       <h4>{title}</h4>
       {children ? <p>{children}</p> : null}
     </div>
