@@ -14,7 +14,12 @@ function errorMessage(error: unknown): string {
 }
 
 async function runPipeline(pipeline: string, session: ShellSession, host: ShellHost): Promise<ExecResult> {
-  const parts = splitPipeline(pipeline)
+  let parts: string[]
+  try {
+    parts = splitPipeline(pipeline)
+  } catch (error) {
+    return { stdout: '', stderr: `bash: ${errorMessage(error)}\n`, code: 2, clear: false, exit: false, cwd: session.cwd }
+  }
   let stdin = ''
   let stdout = ''
   let stderr = ''
@@ -24,19 +29,23 @@ async function runPipeline(pipeline: string, session: ShellSession, host: ShellH
 
   for (const part of parts) {
     const fs = host.getFs()
-    const parsed = parseSimple(part, {
-      env: session.env,
-      cwd: session.cwd,
-      fs,
-      home: HOME,
-    })
+    let parsed
+    try {
+      parsed = parseSimple(part, { env: session.env, cwd: session.cwd, fs, home: HOME })
+    } catch (error) {
+      return { stdout, stderr: append(stderr, `bash: ${errorMessage(error)}\n`), code: 2, clear, exit, cwd: session.cwd }
+    }
     if (parsed.argv.length === 0) continue
 
     let argv = parsed.argv
     const alias = session.aliases[argv[0]]
     if (alias) {
-      const aliasTokens = tokenize(alias, { env: session.env, cwd: session.cwd, fs, home: HOME })
-      argv = [...aliasTokens, ...argv.slice(1)]
+      try {
+        const aliasTokens = tokenize(alias, { env: session.env, cwd: session.cwd, fs, home: HOME })
+        argv = [...aliasTokens, ...argv.slice(1)]
+      } catch (error) {
+        return { stdout, stderr: append(stderr, `bash: alias: ${errorMessage(error)}\n`), code: 2, clear, exit, cwd: session.cwd }
+      }
     }
 
     if (parsed.redirectIn) {
@@ -123,7 +132,12 @@ export async function runShell(line: string, session: ShellSession, host: ShellH
   if (!trimmed) {
     return { stdout: '', stderr: '', code: 0, clear: false, exit: false, cwd: session.cwd }
   }
-  const segments = splitChain(trimmed)
+  let segments
+  try {
+    segments = splitChain(trimmed)
+  } catch (error) {
+    return { stdout: '', stderr: `bash: ${errorMessage(error)}\n`, code: 2, clear: false, exit: false, cwd: session.cwd }
+  }
   const stdoutChunks: string[] = []
   const stderrChunks: string[] = []
   let code = 0

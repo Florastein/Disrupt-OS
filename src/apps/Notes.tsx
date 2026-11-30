@@ -96,7 +96,7 @@ export function NotesApp({ windowId, workspace }: { windowId: string; workspace:
             className="notes-textarea"
             value={value}
             onChange={(event) => onChange(event.target.value)}
-            placeholder={`A shared note for workspace ${workspace}.\n\nEverything here syncs live with everyone who opens Lumen OS. Try opening this workspace in a second tab.`}
+            placeholder={`A shared note for workspace ${workspace}.\n\nEverything here syncs live with everyone who opens Disrupt OS. Try opening this workspace in a second tab.`}
             spellCheck={false}
             aria-label="Shared note"
           />

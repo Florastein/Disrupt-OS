@@ -24,8 +24,34 @@ interface Profile {
   joinedAt?: number
 }
 
-const ROOM = 'lumen-main'
-const BC_NAME = 'lumen-os-broadcast'
+function createRoomId(): string {
+  if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) return crypto.randomUUID()
+  return `${Date.now().toString(16)}-${Math.random().toString(16).slice(2)}-${Math.random().toString(16).slice(2)}`
+}
+
+let migrateLegacyRoom = false
+
+function resolveRoomId(): string {
+  if (typeof window === 'undefined') return 'local'
+  try {
+    const fragment = new URLSearchParams(window.location.hash.slice(1)).get('room')
+    if (fragment && /^[a-zA-Z0-9-]{16,80}$/.test(fragment)) {
+      localStorage.setItem('lumen-room-id', fragment)
+      return fragment
+    }
+    const stored = localStorage.getItem('lumen-room-id')
+    if (stored && /^[a-zA-Z0-9-]{16,80}$/.test(stored)) return stored
+    const created = createRoomId()
+    migrateLegacyRoom = true
+    localStorage.setItem('lumen-room-id', created)
+    return created
+  } catch {
+    return createRoomId()
+  }
+}
+
+const ROOM = resolveRoomId()
+const BC_NAME = `lumen-os-broadcast-${ROOM}`
 
 type BcMessage =
   | { kind: 'update'; update: Uint8Array }
@@ -56,7 +82,12 @@ class CollabManager {
 
   get serverUrl(): string {
     if (typeof window === 'undefined') return 'ws://localhost:1234'
-    const stored = localStorage.getItem('lumen-collab-url')
+    let stored: string | null = null
+    try {
+      stored = localStorage.getItem('lumen-collab-url')
+    } catch {
+      // Storage may be disabled; use the current host as the default.
+    }
     if (stored) return stored
     const protocol = window.location.protocol === 'https:' ? 'wss' : 'ws'
     return `${protocol}://${window.location.hostname || 'localhost'}:1234`
@@ -159,11 +190,20 @@ class CollabManager {
     this.awareness.on('change', () => this.emit())
 
     try {
-      this.persistence = new IndexeddbPersistence('lumen-os-shared', this.doc)
+      this.persistence = new IndexeddbPersistence(`lumen-os-shared-${ROOM}`, this.doc)
       this.persistence.on('synced', () => {
         this.indexReady = true
         this.emit()
       })
+      if (migrateLegacyRoom) {
+        const legacyDoc = new Y.Doc()
+        const legacyPersistence = new IndexeddbPersistence('lumen-os-shared', legacyDoc)
+        legacyPersistence.on('synced', () => {
+          const update = Y.encodeStateAsUpdate(legacyDoc)
+          if (update.length > 2) Y.applyUpdate(this.doc, update, 'lumen-legacy-migration')
+          void Promise.resolve(legacyPersistence.destroy()).then(() => legacyDoc.destroy())
+        })
+      }
     } catch (error) {
       console.warn('[collab] local persistence unavailable', error)
     }
@@ -287,7 +327,9 @@ class CollabManager {
 
   shareUrl(): string {
     if (typeof window === 'undefined') return ''
-    return window.location.href
+    const url = new URL(window.location.href)
+    url.hash = new URLSearchParams({ room: ROOM }).toString()
+    return url.href
   }
 }
 

@@ -1,9 +1,10 @@
-import { Check, Copy, Orbit, Sparkles } from 'lucide-react'
+import { Check, Copy, Sparkles } from 'lucide-react'
 import { useState } from 'react'
 import { useOS } from '../system/store'
 import { useCollab } from '../system/hooks'
 import { collab } from '../system/collab'
 import { copyText, useWindowTitle } from './shared'
+import { BrandMark } from '../components/BrandMark'
 
 export function AboutApp({ windowId }: { windowId: string }) {
   const settings = useOS((s) => s.settings)
@@ -15,7 +16,7 @@ export function AboutApp({ windowId }: { windowId: string }) {
 
   const info = [
     ['Version', '1.0.0 “Liquid”'],
-    ['Build', 'lumen-web · 2026.11'],
+    ['Build', 'disrupt-web · 2026.11'],
     ['Runtime', 'React 18 + Vite + TypeScript'],
     ['Kernel', 'lumen-wasm 1.4 (sandboxed)'],
     ['Shell', 'bash 5.2 compatible'],
@@ -26,7 +27,7 @@ export function AboutApp({ windowId }: { windowId: string }) {
 
   const copy = async () => {
     const text = [
-      'Lumen OS 1.0 “Liquid”',
+      'Disrupt OS 1.0 “Liquid”',
       ...info.map(([label, value]) => `${label}: ${value}`),
       `Server: ${collab.serverUrl}`,
     ].join('\n')
@@ -40,9 +41,9 @@ export function AboutApp({ windowId }: { windowId: string }) {
     <div className="app">
       <div className="about-app">
         <div className="about-logo">
-          <Orbit size={54} strokeWidth={1.05} />
+          <BrandMark size={56} />
         </div>
-        <div className="about-name">Lumen OS</div>
+        <div className="about-name">Disrupt OS</div>
         <div className="about-version">Version 1.0.0 “Liquid”</div>
         <div className="about-desc">
           A browser-native desktop with a liquid glass interface, isolated Linux-style workspaces, a sandboxed modular
@@ -63,10 +64,10 @@ export function AboutApp({ windowId }: { windowId: string }) {
             {copied ? <Check size={12} /> : <Copy size={12} />} {copied ? 'Copied' : 'Copy info'}
           </button>
           <button className="btn btn-sm" onClick={() => openApp('welcome')}>
-            <Sparkles size={12} /> Lumen Tour
+            <Sparkles size={12} /> Disrupt Tour
           </button>
           <span className="status-spacer" />
-          <span>© 2026 Lumen Labs · Sandboxed demo</span>
+          <span>© 2026 Disrupt Labs · Sandboxed demo</span>
         </div>
       </div>
     </div>

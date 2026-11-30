@@ -25,7 +25,7 @@ export function ControlCenter() {
       id: 'wifi',
       icon: Wifi,
       name: 'Wi-Fi',
-      state: settings.wifi ? 'Lumen-5G' : 'Off',
+      state: settings.wifi ? 'Disrupt-5G' : 'Off',
       on: settings.wifi,
       toggle: () => updateSettings({ wifi: !settings.wifi }),
     },

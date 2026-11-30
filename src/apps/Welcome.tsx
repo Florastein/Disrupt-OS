@@ -33,14 +33,14 @@ export function WelcomeApp({ windowId, workspace }: { windowId: string; workspac
   const settings = useOS((s) => s.settings)
   const openApp = useOS((s) => s.openApp)
   const snap = useCollab()
-  useWindowTitle(windowId, 'Welcome to Lumen')
+  useWindowTitle(windowId, 'Welcome to Disrupt')
 
   return (
     <div className="app">
       <div className="welcome" style={{ flex: 1 }}>
         <div className="welcome-hero">
           <div className="welcome-eyebrow">
-            <span className="dot" /> LUMEN OS 1.0 · WORKSPACE {workspace}
+            <span className="dot" /> DISRUPT OS 1.0 · WORKSPACE {workspace}
           </div>
           <h1 className="welcome-title">
             A calmer desktop,
@@ -48,7 +48,7 @@ export function WelcomeApp({ windowId, workspace }: { windowId: string; workspac
             running in your browser.
           </h1>
           <p className="welcome-lede">
-            Lumen pairs an Apple-inspired liquid glass interface with the composability of a Linux desktop. Files, shell,
+            Disrupt pairs an Apple-inspired liquid glass interface with the composability of a Linux desktop. Files, shell,
             notes, and chat are isolated per workspace — and shared notes sync live with everyone in the room.
           </p>
           <div className="welcome-actions">
@@ -116,7 +116,7 @@ export function WelcomeApp({ windowId, workspace }: { windowId: string; workspac
               <ShieldCheck />
               <div>
                 Everything is sandboxed. The shell reads and writes a virtual filesystem only — nothing on your machine
-                is exposed. Files persist in this browser under <code>lumen-os-v1</code>.
+                is exposed. Files persist locally in this browser.
               </div>
             </div>
           </div>

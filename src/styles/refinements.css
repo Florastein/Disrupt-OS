@@ -1,4 +1,10 @@
-/* Lumen refinements: primitives and component fills used by the shell UI */
+/* Disrupt refinements: primitives and component fills used by the shell UI */
+
+.brand-mark {
+  display: block;
+  flex: none;
+  object-fit: contain;
+}
 
 .app-tile {
   display: inline-grid;

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254" fill="none">
+  <defs>
+    <linearGradient id="mark-gradient" x1="226" y1="174" x2="1047" y2="1070" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8DE8FF" />
+      <stop offset="0.48" stop-color="#3988FF" />
+      <stop offset="1" stop-color="#B65CFF" />
+    </linearGradient>
+    <linearGradient id="mark-highlight" x1="480" y1="180" x2="850" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="white" stop-opacity="0.5" />
+      <stop offset="0.55" stop-color="white" stop-opacity="0.06" />
+      <stop offset="1" stop-color="white" stop-opacity="0.18" />
+    </linearGradient>
+  </defs>
+  <path
+    d="M482 174 684 247Q691 250 685 256L618 337Q724 334 925 299L1044 398Q1051 403 1045 409C973 484 942 594 858 739 773 884 622 968 481 1014L230 1068Q220 1071 230 1064C433 955 586 833 690 693 751 610 804 519 834 420L562 430C470 552 354 654 229 703Q218 707 226 695C296 596 371 455 438 323 478 244 487 200 482 174Z"
+    fill="url(#mark-gradient)"
+  />
+  <path
+    d="M482 174 684 247Q691 250 685 256L618 337Q724 334 925 299L1044 398Q1051 403 1045 409C973 484 942 594 858 739 773 884 622 968 481 1014L230 1068Q220 1071 230 1064C433 955 586 833 690 693 751 610 804 519 834 420L562 430C470 552 354 654 229 703Q218 707 226 695C296 596 371 455 438 323 478 244 487 200 482 174Z"
+    stroke="url(#mark-highlight)"
+    stroke-width="3"
+    stroke-linejoin="round"
+  />
+</svg>

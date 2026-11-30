@@ -368,7 +368,7 @@ export function FilesApp({
           <div className="side-title">Workspace</div>
           <button className={`side-item ${path === '/' ? 'is-active' : ''}`} onClick={() => navigate('/')}>
             <FolderOpen size={14} />
-            <span>Lumen Drive</span>
+            <span>Disrupt Drive</span>
             <span className="side-badge">ws{workspace}</span>
           </button>
           <button className={`side-item ${isTrash ? 'is-active' : ''}`} onClick={() => navigate(TRASH)}>
@@ -407,7 +407,7 @@ export function FilesApp({
 
           <nav className="crumbs" aria-label="Path">
             <button className="crumb" onClick={() => navigate('/')}>
-              Lumen
+              Disrupt
             </button>
             {crumbs.map((part, index) => {
               const target = `/${crumbs.slice(0, index + 1).join('/')}`

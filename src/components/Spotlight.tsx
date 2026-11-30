@@ -195,7 +195,7 @@ export function Spotlight() {
         icon: actionIcon(Command),
         run: () => {
           if (settings.workspaceCount >= 4) {
-            notify('All workspaces are open', 'Lumen supports four isolated workspaces.', 'settings')
+            notify('All workspaces are open', 'Disrupt supports four isolated workspaces.', 'settings')
             return
           }
           setWorkspaceCount(settings.workspaceCount + 1)

@@ -1,4 +1,4 @@
-import { Component, useRef, useState } from 'react'
+import { Component, useEffect, useRef, useState } from 'react'
 import type { ErrorInfo, PointerEvent as ReactPointerEvent, ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import { APPS } from '../system/apps'
@@ -65,6 +65,13 @@ export function WindowFrame({ win }: { win: WindowState }) {
   const [animating, setAnimating] = useState(false)
   const [interaction, setInteraction] = useState<'drag' | 'resize' | null>(null)
   const animTimer = useRef<number | null>(null)
+  const gestureCleanup = useRef<(() => void) | null>(null)
+
+  useEffect(() => () => {
+    gestureCleanup.current?.()
+    setSnapPreview(null)
+    if (animTimer.current) window.clearTimeout(animTimer.current)
+  }, [])
 
   const rect = liveRect ?? { x: win.x, y: win.y, w: win.w, h: win.h }
 
@@ -102,8 +109,7 @@ export function WindowFrame({ win }: { win: WindowState }) {
     }
 
     const onUp = () => {
-      window.removeEventListener('pointermove', onMove)
-      window.removeEventListener('pointerup', onUp)
+      cleanup()
       setInteraction(null)
       setSnapPreview(null)
       setLiveRect(null)
@@ -115,8 +121,24 @@ export function WindowFrame({ win }: { win: WindowState }) {
       }
     }
 
+    const onCancel = () => {
+      cleanup()
+      setInteraction(null)
+      setSnapPreview(null)
+      setLiveRect(null)
+    }
+    const cleanup = () => {
+      window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointerup', onUp)
+      window.removeEventListener('pointercancel', onCancel)
+      if (gestureCleanup.current === cleanup) gestureCleanup.current = null
+    }
+
+    gestureCleanup.current?.()
+    gestureCleanup.current = cleanup
     window.addEventListener('pointermove', onMove)
     window.addEventListener('pointerup', onUp)
+    window.addEventListener('pointercancel', onCancel)
   }
 
   const beginResize = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -152,15 +174,29 @@ export function WindowFrame({ win }: { win: WindowState }) {
     }
 
     const onUp = () => {
-      window.removeEventListener('pointermove', onMove)
-      window.removeEventListener('pointerup', onUp)
+      cleanup()
       setInteraction(null)
       setLiveRect(null)
       setWindowRect(win.id, last)
     }
 
+    const onCancel = () => {
+      cleanup()
+      setInteraction(null)
+      setLiveRect(null)
+    }
+    const cleanup = () => {
+      window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointerup', onUp)
+      window.removeEventListener('pointercancel', onCancel)
+      if (gestureCleanup.current === cleanup) gestureCleanup.current = null
+    }
+
+    gestureCleanup.current?.()
+    gestureCleanup.current = cleanup
     window.addEventListener('pointermove', onMove)
     window.addEventListener('pointerup', onUp)
+    window.addEventListener('pointercancel', onCancel)
   }
 
   const onMaximize = () => {

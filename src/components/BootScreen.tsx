@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Orbit } from 'lucide-react'
 import { useOS } from '../system/store'
+import { BrandMark } from './BrandMark'
 
 const BOOT_LINES = [
-  'initializing lumen kernel 1.0.0-liquid',
+  'initializing Disrupt OS kernel 1.0.0-liquid',
   'mounting isolated workspace containers',
   'starting liquid glass compositor',
   'establishing collaboration transport',
@@ -48,9 +48,9 @@ export function BootScreen() {
       transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
     >
       <div className="boot-logo">
-        <Orbit size={64} strokeWidth={1.1} />
+        <BrandMark size={64} />
       </div>
-      <div className="boot-name">LUMEN</div>
+      <div className="boot-name">DISRUPT</div>
       <div className="boot-bar" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
         <span style={{ width: `${progress}%` }} />
       </div>

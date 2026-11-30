@@ -26,7 +26,7 @@ function artSvg(prefix: string, title: string, colors: string[], variant: number
   <g filter="url(#${prefix}-blur)">${blobs.join('')}</g>
   <rect x="0" y="0" width="800" height="600" fill="url(#${prefix}-veil)" opacity=".18"/>
   <g fill="rgba(255,255,255,.5)" font-family="-apple-system, Segoe UI, sans-serif">
-    <text x="48" y="548" font-size="14" letter-spacing="6">LUMEN GALLERY</text>
+    <text x="48" y="548" font-size="14" letter-spacing="6">DISRUPT GALLERY</text>
     <text x="48" y="520" font-size="26" font-weight="600" fill="rgba(255,255,255,.92)">${title}</text>
   </g>
   <rect x=".5" y=".5" width="799" height="599" fill="none" stroke="rgba(255,255,255,.12)"/>
@@ -42,9 +42,9 @@ const ARTWORKS: Array<{ file: string; title: string; colors: string[]; variant: 
   { file: 'Solar Tide.svg', title: 'Solar Tide', colors: ['#f97316', '#ef4444', '#eab308'], variant: 1 },
 ]
 
-const README = `# Welcome to Lumen OS
+const README = `# Welcome to Disrupt OS
 
-Lumen is a desktop operating system that lives in your browser. It pairs a
+Disrupt is a desktop operating system that lives in your browser. It pairs a
 liquid-glass interface with a sandboxed Linux-style environment, so you can
 explore files, run commands, and work with other people in real time — without
 installing anything.
@@ -63,11 +63,11 @@ installing anything.
 - The terminal is a modular command runtime: no host access, ever.
 - Documents and presence sync with Yjs over WebSocket + local broadcast.
 
-> Lumen is a demonstration OS. Commands operate on an in-browser virtual
+> Disrupt is a demonstration OS. Commands operate on an in-browser virtual
 > machine. Nothing you type can reach your real computer.
 `
 
-const ROADMAP = `# Lumen roadmap
+const ROADMAP = `# Disrupt roadmap
 
 - [x] Liquid glass design language
 - [x] Window manager with edge tiling and Mission Control
@@ -99,7 +99,7 @@ The shell is a power surface: fast, legible, forgiving. Destructive commands
 must confirm, and every action must be reversible where possible.
 `
 
-const BASHRC = `# ~/.bashrc — Lumen sandbox defaults
+const BASHRC = `# ~/.bashrc — Disrupt sandbox defaults
 export PS1="\\u@\\h:\\w$ "
 export EDITOR=editor
 alias ll='ls -la'
@@ -119,7 +119,7 @@ const MOTD = `
   ███████╗╚██████╔╝██║ ╚═╝ ██║███████╗██║ ╚████║
   ╚══════╝ ╚═════╝ ╚═╝     ╚═╝╚══════╝╚═╝  ╚═══╝
 
-  Welcome to Lumen OS · sandboxed workspace
+  Welcome to Disrupt OS · sandboxed workspace
   Type "help" for commands · "neofetch" for system info
 `
 
@@ -145,13 +145,13 @@ function buildWorkspaceFs(workspace: number): FsNode {
     Desktop: createDir('Desktop', {}),
     '.Trash': createDir('.Trash', {}),
     '.bashrc': createFile('.bashrc', BASHRC, 'text/plain', '-rw-r--r--'),
-    '.profile': createFile('.profile', '# Lumen shell profile\nexport LANG=en_US.UTF-8\nexport TERM=lumen-256color\n', 'text/plain'),
+    '.profile': createFile('.profile', '# Disrupt shell profile\nexport LANG=en_US.UTF-8\nexport TERM=lumen-256color\n', 'text/plain'),
   })
 
   const etc = createDir('etc', {
     'os-release': createFile(
       'os-release',
-      'NAME="Lumen OS"\nVERSION="1.0 (Liquid)"\nID=lumen\nID_LIKE=arch\nPRETTY_NAME="Lumen OS 1.0 (Liquid)"\nHOME_URL="https://lumen.local"\n',
+      'NAME="Disrupt OS"\nVERSION="1.0 (Liquid)"\nID=lumen\nID_LIKE=arch\nPRETTY_NAME="Disrupt OS 1.0 (Liquid)"\nHOME_URL="https://lumen.local"\n',
       'text/plain',
     ),
     motd: createFile('motd', MOTD, 'text/plain'),
@@ -175,7 +175,7 @@ function buildWorkspaceFs(workspace: number): FsNode {
   const usrShare = createDir('lumen', {
     'credits.txt': createFile(
       'credits.txt',
-      'Lumen OS 1.0 "Liquid"\nA browser-native desktop built with React, Yjs, and far too much CSS.\n\nDesign language: liquid glass, inspired by the clarity of macOS and the\ncomposability of the Linux desktop.\n',
+      'Disrupt OS 1.0 "Liquid"\nA browser-native desktop built with React, Yjs, and far too much CSS.\n\nDesign language: liquid glass, inspired by the clarity of macOS and the\ncomposability of the Linux desktop.\n',
       'text/plain',
     ),
     'shortcuts.md': createFile(

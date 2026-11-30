@@ -45,7 +45,7 @@ export function DesktopIcons() {
     },
     {
       id: 'tour',
-      label: 'Lumen Tour',
+      label: 'Disrupt Tour',
       icon: Sparkles,
       tile: APP_GRADIENTS.tour,
       action: () => openApp('welcome'),

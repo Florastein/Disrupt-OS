@@ -137,7 +137,7 @@ export function SettingsApp({ windowId, workspace }: { windowId: string; workspa
           </button>
           <button className="side-item" onClick={() => openApp('welcome')}>
             <Sparkles size={14} />
-            <span>Lumen Tour</span>
+            <span>Disrupt Tour</span>
           </button>
         </div>
       </aside>
@@ -497,7 +497,7 @@ export function SettingsApp({ windowId, workspace }: { windowId: string; workspa
                     <RotateCcw size={13} /> Reset workspace files
                   </button>
                   <button className="btn btn-sm" onClick={() => openApp('about')}>
-                    <Info size={13} /> About Lumen OS
+                    <Info size={13} /> About Disrupt OS
                   </button>
                 </div>
               </div>
@@ -506,7 +506,7 @@ export function SettingsApp({ windowId, workspace }: { windowId: string; workspa
             <div className="settings-section">
               <div className="settings-heading">System</div>
               <div className="settings-card">
-                <Row label="Lumen OS" desc="Browser-native desktop environment">
+                <Row label="Disrupt OS" desc="Browser-native desktop environment">
                   <span className="setting-value">1.0.0 “Liquid”</span>
                 </Row>
                 <Row label="Kernel" desc="Isolated workspace containers">

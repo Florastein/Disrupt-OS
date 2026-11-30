@@ -64,9 +64,9 @@ const uname: Command = {
   group: 'System',
   run: (ctx) => {
     if (ctx.args.includes('-a') || ctx.args.includes('--all')) {
-      return { stdout: 'Lumen lumen 1.0.0-liquid #1 SMP PREEMPT_DYNAMIC x86_64 GNU/Linux\n' }
+      return { stdout: 'Disrupt OS 1.0.0-liquid #1 SMP PREEMPT_DYNAMIC x86_64 GNU/Linux\n' }
     }
-    return { stdout: 'Lumen\n' }
+    return { stdout: 'Disrupt\n' }
   },
 }
 
@@ -204,7 +204,7 @@ const help: Command = {
     }
     const groups = commandsByGroup()
     const lines: string[] = [
-      `${paint('Lumen shell', A.bold, A.accent)} ${paint('· modular sandbox runtime', A.gray)}`,
+      `${paint('Disrupt shell', A.bold, A.accent)} ${paint('· modular sandbox runtime', A.gray)}`,
       '',
     ]
     for (const [group, commands] of Object.entries(groups)) {
@@ -278,7 +278,7 @@ const neofetch: Command = {
     const info = [
       paint('lumen', A.bold, A.accent) + paint('@', A.gray) + paint('lumen', A.bold, A.accent),
       paint('──────────────────────────────', A.gray),
-      `${paint('OS', A.bold)}: Lumen OS 1.0 (Liquid) x86_64`,
+      `${paint('OS', A.bold)}: Disrupt OS 1.0 (Liquid) x86_64`,
       `${paint('Host', A.bold)}: browser-native desktop`,
       `${paint('Kernel', A.bold)}: 1.0.0-liquid`,
       `${paint('Uptime', A.bold)}: ${uptimeText()}`,
@@ -504,7 +504,7 @@ const notifyCmd: Command = {
   run: (ctx) => {
     const message = ctx.args.join(' ')
     if (!message) return { stderr: 'notify: missing message\n', code: 1 }
-    ctx.notify('Lumen', message)
+    ctx.notify('Disrupt', message)
     return { stdout: paint('Notification sent\n', A.gray) }
   },
 }
@@ -562,7 +562,8 @@ const sudo: Command = {
       ctx.session.authenticated = true
       ctx.notify('Root session started', 'Sandbox root is active until this terminal closes.')
     }
-    const result = await ctx.run(ctx.args.join(' '))
+    const nestedCommand = ctx.raw.replace(/^\s*sudo(?:\s+|$)/, '')
+    const result = await ctx.run(nestedCommand || ctx.args.join(' '))
     return { stdout: result.stdout, stderr: result.stderr, code: result.code }
   },
 }

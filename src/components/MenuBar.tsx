@@ -5,7 +5,6 @@ import {
   BatteryMedium,
   LayoutGrid,
   Moon,
-  Orbit,
   Search,
   Wifi,
   WifiOff,
@@ -16,6 +15,7 @@ import { useCollab } from '../system/hooks'
 import { useNow } from '../system/hooks'
 import { Avatar, formatDateShort, formatTime, handleSpecular, modKey } from '../components/ui'
 import { lockSession } from '../system/session'
+import { BrandMark } from './BrandMark'
 
 interface MenuItem {
   label?: string
@@ -97,7 +97,7 @@ export function MenuBar() {
       label: settings.appearance === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode',
       action: () => updateSettings({ appearance: settings.appearance === 'dark' ? 'light' : 'dark' }),
     },
-    { label: 'Lumen Tour', action: () => openApp('welcome') },
+    { label: 'Disrupt Tour', action: () => openApp('welcome') },
     { separator: true },
     { label: 'Lock Screen', shortcut: `${menuKey} Ctrl Q`, action: lockSession },
     {
@@ -135,7 +135,7 @@ export function MenuBar() {
       ]
 
   const helpItems: MenuItem[] = [
-    { label: 'Lumen Tour', action: () => openApp('welcome') },
+    { label: 'Disrupt Tour', action: () => openApp('welcome') },
     { label: 'Keyboard Shortcuts', action: () => openApp('settings') },
     { separator: true },
     { label: 'About This OS', action: () => openApp('about') },
@@ -150,13 +150,13 @@ export function MenuBar() {
       <button
         className={`menubar-logo ${menu?.id === 'system' ? 'is-open' : ''}`}
         onClick={(event) => open('system', systemItems, event.currentTarget)}
-        aria-label="Lumen system menu"
+        aria-label="Disrupt system menu"
         aria-haspopup="menu"
       >
-        <Orbit size={17} strokeWidth={1.7} />
+        <BrandMark size={17} />
       </button>
 
-      <div className="menubar-app">{activeApp?.name ?? 'Lumen'}</div>
+      <div className="menubar-app">{activeApp?.name ?? 'Disrupt'}</div>
 
       <button
         className={`menubar-menu ${menu?.id === 'file' ? 'is-open' : ''}`}

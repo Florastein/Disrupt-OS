@@ -2,6 +2,7 @@ import http from 'node:http'
 import { WebSocketServer } from 'ws'
 
 const PORT = Number(process.env.COLLAB_PORT || 1234)
+const HOST = process.env.COLLAB_HOST || '127.0.0.1'
 
 let setupWSConnection = null
 const candidates = [
@@ -28,20 +29,33 @@ const server = http.createServer((req, res) => {
   res.writeHead(200, { 'content-type': 'application/json', 'access-control-allow-origin': '*' })
   res.end(
     JSON.stringify({
-      service: 'lumen-collab',
+      service: 'disrupt-collab',
       status: 'ok',
-      rooms: wss.clients.size,
+      rooms: activeRooms.size,
+      clients: wss.clients.size,
       uptime: Math.round(process.uptime()),
     }),
   )
 })
 
 const wss = new WebSocketServer({ server })
+const activeRooms = new Map()
 
 wss.on('connection', (conn, req) => {
-  const room = (req.url || '/').split('?')[0]
-  console.log(`[collab] client connected ${room}`)
-  conn.on('close', () => console.log(`[collab] client disconnected ${room}`))
+  const roomPath = (req.url || '/').split('?')[0]
+  if (!/^\/lumen-[a-zA-Z0-9-]{16,80}$/.test(roomPath)) {
+    conn.close(1008, 'Invalid room link')
+    return
+  }
+  const room = roomPath.slice(1)
+  activeRooms.set(room, (activeRooms.get(room) || 0) + 1)
+  console.log('[collab] client connected to a private room')
+  conn.on('close', () => {
+    const remaining = (activeRooms.get(room) || 1) - 1
+    if (remaining <= 0) activeRooms.delete(room)
+    else activeRooms.set(room, remaining)
+    console.log('[collab] client disconnected from a private room')
+  })
   setupWSConnection(conn, req, { gc: true })
 })
 
@@ -67,9 +81,11 @@ wss.on('connection', (ws) => {
   })
 })
 
-server.listen(PORT, '0.0.0.0', () => {
-  console.log(`[collab] Lumen collaboration server listening on ws://0.0.0.0:${PORT}`)
-  console.log(`[collab] Share this workspace on your LAN — clients auto-detect the host.`)
+server.listen(PORT, HOST, () => {
+  console.log(`[collab] Disrupt collaboration server listening on ws://${HOST}:${PORT}`)
+  if (HOST === '127.0.0.1' || HOST === 'localhost') {
+    console.log('[collab] Set COLLAB_HOST=0.0.0.0 to allow LAN connections.')
+  }
 })
 
 for (const sig of ['SIGINT', 'SIGTERM']) {

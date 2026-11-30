@@ -107,6 +107,10 @@ export function tokenize(text: string, opts: TokenizeOptions): string[] {
     has = true
   }
 
+  if (quote) throw new Error('unexpected end of input: unmatched quote')
+  const trailingSlashes = text.match(/\\+$/)?.[0].length ?? 0
+  if (!quote && trailingSlashes % 2 === 1) throw new Error('unexpected end of input after escape')
+
   push()
 
   const result: string[] = []
@@ -145,7 +149,7 @@ export function parseSimple(text: string, opts: TokenizeOptions): SimpleCommand 
     const token = tokens[i]
     if (token === '>' || token === '>>' || token === '<') {
       const target = tokens[i + 1]
-      if (!target) continue
+      if (!target || ['>', '>>', '<'].includes(target)) throw new Error(`missing target after ${token}`)
       if (token === '<') redirectIn = target
       else {
         redirectOut = target
@@ -181,7 +185,8 @@ export function splitChain(line: string): ChainSegment[] {
   let op: ChainSegment['op'] = null
 
   const flush = () => {
-    if (current.trim()) segments.push({ op, pipeline: current.trim() })
+    if (!current.trim()) throw new Error('missing command in command list')
+    segments.push({ op, pipeline: current.trim() })
     current = ''
   }
 
@@ -229,7 +234,9 @@ export function splitChain(line: string): ChainSegment[] {
     }
     current += ch
   }
-  flush()
+  if (quote) throw new Error('unexpected end of input: unmatched quote')
+  if (current.trim()) flush()
+  else if (op !== null) throw new Error('unexpected end of input after command operator')
   return segments
 }
 
@@ -269,6 +276,9 @@ export function splitPipeline(pipeline: string): string[] {
     }
     current += ch
   }
+  if (quote) throw new Error('unexpected end of input: unmatched quote')
   parts.push(current)
-  return parts.map((p) => p.trim()).filter(Boolean)
+  const normalized = parts.map((p) => p.trim())
+  if (normalized.some((part) => !part)) throw new Error('missing command around pipe')
+  return normalized
 }

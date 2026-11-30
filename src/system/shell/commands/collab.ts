@@ -63,7 +63,7 @@ const share: Command = {
         paint('Collaboration link', A.bold),
         `  ${paint(url, A.accentSoft)}`,
         '',
-        `${paint('Room', A.bold)}: lumen-main    ${paint('Transport', A.bold)}: ${snapshot.status}`,
+        `${paint('Room', A.bold)}: private invite room    ${paint('Transport', A.bold)}: ${snapshot.status}`,
         `${paint('Server', A.bold)}: ${snapshot.serverUrl}`,
         copied ? paint('✓ Copied to clipboard — open it in another tab or on another device on this network.\n', A.brightGreen) : paint('Copy the link above to invite a collaborator.\n', A.gray),
       ].join('\n'),

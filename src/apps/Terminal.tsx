@@ -544,7 +544,7 @@ export function TerminalApp({
             return (
               <div key={entry.id} className="term-entry term-entry--banner">
                 <div className="term-banner-title">
-                  LUMEN SHELL <span>1.0</span> · liquid workspace {entry.text}
+                  DISRUPT SHELL <span>1.0</span> · liquid workspace {entry.text}
                 </div>
                 <div className="term-banner-sub">
                   Sandboxed session. No host access. Type <strong>help</strong> for commands, <strong>neofetch</strong> for details.

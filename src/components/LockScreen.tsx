@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Lock, Orbit } from 'lucide-react'
+import { Lock } from 'lucide-react'
 import { useOS } from '../system/store'
 import { useNow } from '../system/hooks'
 import { rememberSession } from '../system/session'
 import { Avatar, formatDateLong, formatTimeShort } from './ui'
+import { BrandMark } from './BrandMark'
 
 export function LockScreen() {
   const settings = useOS((s) => s.settings)
@@ -58,15 +59,15 @@ export function LockScreen() {
             doUnlock()
           }}
           disabled={busy}
-          aria-label="Unlock Lumen OS"
+          aria-label="Unlock Disrupt OS"
         >
           {busy ? 'Unlocking…' : 'Click to unlock'}
         </button>
       </div>
 
       <div className="lock-foot">
-        <Orbit size={12} />
-        <span>LUMEN OS 1.0</span>
+        <BrandMark size={12} />
+        <span>DISRUPT OS 1.0</span>
         <span>·</span>
         <Lock size={10} />
         <span>No host access</span>

@@ -70,12 +70,12 @@ const curl: Command = {
         return { stdout: `${JSON.stringify({ status: 'ok', runtime: 'lumen-wasm/1.4', workspace: ctx.host.workspace, collab: true })}\n` }
       }
       if (path === '/docs') {
-        return { stdout: '# Lumen local docs\n\n- /health → runtime status\n- /api/workspaces → connected rooms\n- /api/notes → shared document metadata\n' }
+        return { stdout: '# Disrupt local docs\n\n- /health → runtime status\n- /api/workspaces → connected rooms\n- /api/notes → shared document metadata\n' }
       }
       if (path === '/api/workspaces') {
         return { stdout: JSON.stringify({ workspaces: [1, 2, 3], sync: 'yjs-websocket', sandbox: true }) + '\n' }
       }
-      return { stdout: '<!doctype html>\n<title>Lumen local</title>\n<h1>It works.</h1>\n<p>Served from the workspace sandbox at 10.42.0.2.</p>\n' }
+      return { stdout: '<!doctype html>\n<title>Disrupt local</title>\n<h1>It works.</h1>\n<p>Served from the workspace sandbox at 10.42.0.2.</p>\n' }
     }
     if (head) {
       return {
@@ -103,7 +103,7 @@ const wget: Command = {
     const targetName = outputIndex !== -1 ? ctx.args[outputIndex + 1] : basename(url.split('?')[0]) || 'index.html'
     const target = ctx.resolve(targetName)
     await delay(120)
-    const content = `<!-- downloaded by wget from ${url} inside Lumen sandbox -->\n<!doctype html>\n<title>Saved page</title>\n<h1>Snapshot of ${url}</h1>\n<p>Network access is simulated; this file lives only in workspace ${ctx.host.workspace}.</p>\n`
+    const content = `<!-- downloaded by wget from ${url} inside Disrupt sandbox -->\n<!doctype html>\n<title>Saved page</title>\n<h1>Snapshot of ${url}</h1>\n<p>Network access is simulated; this file lives only in workspace ${ctx.host.workspace}.</p>\n`
     ctx.updateFs((root) => writeFile(root, target, content, 'text/html'))
     return {
       stdout: `--  ${new Date().toISOString()}--  ${url}\nResolving host… 10.42.0.1\nConnecting to host|10.42.0.1|:443… connected.\nHTTP request sent, awaiting response… 200 OK\nLength: ${content.length} [text/html]\nSaving to: '${targetName}'\n\n'${targetName}' saved [${content.length}/${content.length}]\n`,

@@ -124,7 +124,7 @@ export const APPS: Record<AppId, AppMeta> = {
   },
   welcome: {
     id: 'welcome',
-    name: 'Lumen Tour',
+    name: 'Disrupt Tour',
     tagline: 'A quick orientation',
     icon: Sparkles,
     tile: 'linear-gradient(150deg, #67e8f9 0%, #3b82f6 45%, #bf5af2 100%)',

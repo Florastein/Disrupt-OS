@@ -103,6 +103,17 @@ const clamp = (value: number, min: number, max: number) => Math.min(Math.max(val
 
 const getNodeSafe = (root: FsNode | undefined, path: string) => (root ? getNode(root, path) : null)
 
+function isFsNode(value: unknown): value is FsNode {
+  if (!value || typeof value !== 'object') return false
+  const node = value as Partial<FsNode>
+  if (typeof node.id !== 'string' || typeof node.name !== 'string') return false
+  if (node.type !== 'dir' && node.type !== 'file') return false
+  if (!Number.isFinite(node.created) || !Number.isFinite(node.modified)) return false
+  if (node.type === 'file') return node.content === undefined || typeof node.content === 'string'
+  if (!node.children || typeof node.children !== 'object' || Array.isArray(node.children)) return false
+  return Object.values(node.children).every(isFsNode)
+}
+
 export function workArea() {
   const top = 42
   const side = 12
@@ -203,7 +214,11 @@ export const useOS = create<OSStore>()(
         const state = get()
         const ws = workspace ?? state.workspace
         const remaining = state.windows.filter((w) => !(w.appId === appId && w.workspace === ws))
-        set({ windows: remaining, activeId: null })
+        const activeStillExists = remaining.some((w) => w.id === state.activeId && w.workspace === state.workspace && !w.minimized)
+        const nextActive = activeStillExists
+          ? state.activeId
+          : [...remaining].filter((w) => w.workspace === state.workspace && !w.minimized).sort((a, b) => b.z - a.z)[0]?.id ?? null
+        set({ windows: remaining, activeId: nextActive })
       },
 
       focusWindow: (id) => {
@@ -346,6 +361,7 @@ export const useOS = create<OSStore>()(
       dialogResolve: null,
       confirm: ({ title, body, confirmLabel = 'Confirm', cancelLabel = 'Cancel', destructive }) => {
         return new Promise<boolean>((resolve) => {
+          get().dialogResolve?.(null)
           set({
             dialog: {
               kind: 'confirm',
@@ -366,6 +382,7 @@ export const useOS = create<OSStore>()(
       },
       prompt: ({ title, body, placeholder, initialValue, confirmLabel = 'OK' }) => {
         return new Promise<string | null>((resolve) => {
+          get().dialogResolve?.(null)
           set({
             dialog: {
               kind: 'prompt',
@@ -516,8 +533,37 @@ export const useOS = create<OSStore>()(
     }),
     {
       name: 'lumen-os-v1',
-      version: 1,
+      version: 2,
       storage: createJSONStorage(() => localStorage),
+      migrate: (persisted) => {
+        const data = persisted && typeof persisted === 'object' ? persisted as Partial<OSStore> : {}
+        const settings = data.settings && typeof data.settings === 'object'
+          ? { ...DEFAULT_SETTINGS, ...data.settings }
+          : { ...DEFAULT_SETTINGS }
+        settings.workspaceCount = clamp(Math.round(Number(settings.workspaceCount) || 2), 2, 4)
+        const seeds = seedFilesystems(4)
+        const filesystems: Record<number, FsNode> = { ...seeds }
+        if (data.filesystems && typeof data.filesystems === 'object') {
+          for (const [key, root] of Object.entries(data.filesystems)) {
+            const index = Number(key)
+            if (Number.isInteger(index) && index >= 1 && index <= 4 && isFsNode(root)) filesystems[index] = root
+          }
+        }
+        const workspace = clamp(Math.round(Number(data.workspace) || 1), 1, settings.workspaceCount)
+        const cwd: Record<number, string> = { 1: HOME, 2: HOME, 3: HOME, 4: HOME }
+        if (data.cwd && typeof data.cwd === 'object') {
+          for (let index = 1; index <= 4; index++) {
+            const candidate = (data.cwd as Record<number, unknown>)[index]
+            if (typeof candidate === 'string' && getNode(filesystems[index], candidate)?.type === 'dir') cwd[index] = candidate
+          }
+        }
+        const candidateSystem = data.system as Partial<SystemState> | undefined
+        const system = candidateSystem && candidateSystem.services && candidateSystem.packages
+          && Array.isArray(candidateSystem.containers) && Array.isArray(candidateSystem.logs)
+          ? candidateSystem as SystemState
+          : seedSystem()
+        return { ...data, settings, filesystems, cwd, system, workspace, toured: Boolean(data.toured) }
+      },
       partialize: (state) => ({
         settings: state.settings,
         filesystems: state.filesystems,
